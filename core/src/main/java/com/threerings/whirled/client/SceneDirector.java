@@ -413,8 +413,10 @@ public class SceneDirector extends BasicDirector
     // from interface LocationDirector.FailureHandler
     public void recoverFailedMove (int placeId)
     {
-        // if we're currently in a scene, then just stay there
+        // if we're currently in a scene, then just stay there; the move is over, so a forced move
+        // held back for it must go ahead now or it never will
         if (_sceneId > 0) {
+            cancelMoveRequest();
             return;
         }
 
